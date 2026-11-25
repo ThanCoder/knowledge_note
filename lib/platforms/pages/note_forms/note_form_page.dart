@@ -176,14 +176,49 @@ class _NoteFormPageState extends State<NoteFormPage> {
               setState(() {});
             },
           ),
-          FormInputText(
-            controller: contentCon,
-            inputTextProps: .new(
-              maxLines: null,
-              label: Text('Content Markdown'),
-            ),
-          ),
+          _contentForm(),
         ],
+      ),
+    );
+  }
+
+  Widget _contentForm() {
+    return Column(
+      crossAxisAlignment: .start,
+      spacing: 12,
+      children: [
+        Wrap(
+          spacing: 3,
+          runSpacing: 3,
+          children: NoteContentType.values
+              .map((e) => _contentTypeItem(e))
+              .toList(),
+        ),
+        FormInputText(
+          controller: contentCon,
+          inputTextProps: .new(maxLines: null, label: Text('Content Markdown')),
+        ),
+      ],
+    );
+  }
+
+  Widget _contentTypeItem(NoteContentType item) {
+    final selected = _note.contentType == item;
+
+    return GestureDetector(
+      onTap: () {
+        _note = _note.copyWith(contentType: item);
+        setState(() {});
+      },
+      child: Container(
+        padding: .symmetric(vertical: 5, horizontal: 8),
+        decoration: BoxDecoration(
+          color: selected
+              ? context.colorScheme.primaryContainer
+              : context.colorScheme.surfaceContainer,
+          borderRadius: .circular(14),
+        ),
+        child: Text(item.name),
       ),
     );
   }

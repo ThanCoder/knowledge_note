@@ -19,9 +19,9 @@ class NoteController extends IController {
     _store.registerAdapter(NoteAdapter());
     _store.registerAdapter(NoteImgAdapter());
 
-    _store.imageBox.events.all.listen((e) {
-      print('img: $e');
-    });
+    // _store.imageBox.events.all.listen((e) {
+    //   print('img: $e');
+    // });
   }
 
   final _store = DualStore();
@@ -87,27 +87,20 @@ class NoteController extends IController {
   }
 
   void onSort() {
-    list.sort((a, b) => a.updatedAt.second.compareTo(b.updatedAt.second));
+    list.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
   }
 
   // image
   Future<void> addNoteImage(Note note, Uint8List bytes) async {
     await _store.imageBox.add(
-      .fromBytes(
-        bytes,
-        name: note.id,
-        ext: 'png',
-        lastModified: .now(),
-        parentId: note.generatedId,
-        extra: {'noteId': note.id},
-      ),
+      .bytes(bytes, name: note.id, ext: 'png', parentId: note.generatedId),
     );
     addEvent(NoteControllerLoaded());
   }
 
   Future<void> deleteNoteImage(Note note) async {
     final res = await _store.imageBox.findOne(
-      (e) => e.extra['noteId'] == note.id,
+      (e) => e.parentId == note.generatedId,
     );
     if (res == null) return;
     await res.delete();
@@ -116,18 +109,16 @@ class NoteController extends IController {
 
   Future<void> updateNoteImage(Note note, Uint8List bytes) async {
     final res = await _store.imageBox.findOne(
-      (e) => e.extra['noteId'] == note.id,
+      (e) => e.parentId == note.generatedId,
     );
     if (res == null) return;
     await _store.imageBox.updateById(
-      res.parentId,
-      file: .fromBytes(
+      res.generatedId,
+      file: .bytes(
         bytes,
-        name: res.name,
-        ext: res.ext,
-        lastModified: .now(),
+        name: note.id,
+        ext: 'png',
         parentId: note.generatedId,
-        extra: {'noteId': note.id},
       ),
     );
     addEvent(NoteControllerLoaded());
@@ -135,7 +126,7 @@ class NoteController extends IController {
 
   Future<Uint8List?> getNoteImage(Note note) async {
     final res = await _store.imageBox.findOne(
-      (e) => e.extra['noteId'] == note.id,
+      (e) => e.parentId == note.generatedId,
     );
     if (res == null) return null;
 

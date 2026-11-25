@@ -1,6 +1,15 @@
 import 'package:dual_store/dual_store.dart';
 import 'package:uuid/v4.dart';
 
+enum NoteContentType {
+  text,
+  markdown;
+
+  static NoteContentType fromVal(String val) {
+    return values.firstWhere((e) => e.name == val, orElse: () => .text);
+  }
+}
+
 class Note extends IDuModel {
   Note({
     required this.id,
@@ -13,6 +22,7 @@ class Note extends IDuModel {
     required this.updatedAt,
     required this.isFavorite,
     this.formContent = '',
+    required this.contentType,
   });
 
   final String id;
@@ -24,19 +34,47 @@ class Note extends IDuModel {
   final DateTime createdAt;
   final DateTime updatedAt;
   final bool isFavorite;
+  final NoteContentType contentType;
   String formContent;
 
   factory createEmpty() {
     return .new(
       id: UuidV4().generate(),
-      englishName: '',
-      myanmarName: '',
+      englishName: 'Untitled',
+      myanmarName: 'Untitled',
       description: '',
       categoryId: '',
       tags: [],
       createdAt: .now(),
       updatedAt: .now(),
       isFavorite: false,
+      contentType: .text,
+    );
+  }
+
+  Note copyWith({
+    String? id,
+    String? englishName,
+    String? myanmarName,
+    String? description,
+    String? categoryId,
+    List<String>? tags,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    bool? isFavorite,
+    NoteContentType? contentType,
+  }) {
+    return Note(
+      id: id ?? this.id,
+      englishName: englishName ?? this.englishName,
+      myanmarName: myanmarName ?? this.myanmarName,
+      description: description ?? this.description,
+      categoryId: categoryId ?? this.categoryId,
+      tags: tags ?? this.tags,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      isFavorite: isFavorite ?? this.isFavorite,
+      contentType: contentType ?? this.contentType,
     );
   }
 
@@ -51,6 +89,7 @@ class Note extends IDuModel {
       'createdAt': createdAt.millisecondsSinceEpoch,
       'updatedAt': updatedAt.millisecondsSinceEpoch,
       'isFavorite': isFavorite,
+      'contentType': contentType.name,
     };
   }
 
@@ -65,30 +104,7 @@ class Note extends IDuModel {
       createdAt: DateTime.fromMillisecondsSinceEpoch(json['createdAt']),
       updatedAt: DateTime.fromMillisecondsSinceEpoch(json['updatedAt']),
       isFavorite: json['isFavorite'],
-    );
-  }
-
-  Note copyWith({
-    String? id,
-    String? englishName,
-    String? myanmarName,
-    String? description,
-    String? categoryId,
-    List<String>? tags,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    bool? isFavorite,
-  }) {
-    return Note(
-      id: id ?? this.id,
-      englishName: englishName ?? this.englishName,
-      myanmarName: myanmarName ?? this.myanmarName,
-      description: description ?? this.description,
-      categoryId: categoryId ?? this.categoryId,
-      tags: tags ?? this.tags,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-      isFavorite: isFavorite ?? this.isFavorite,
+      contentType: NoteContentType.fromVal(json['contentType']),
     );
   }
 }
