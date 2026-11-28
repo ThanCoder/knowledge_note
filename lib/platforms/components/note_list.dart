@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:dart_core_extensions/dart_core_extensions.dart';
 import 'package:knowledge_note/core/controllers/i_controller.dart';

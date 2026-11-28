@@ -2,6 +2,8 @@ import 'package:knowledge_note/core/controllers/i_controller.dart';
 import 'package:knowledge_note/core/controllers/note_controller.dart';
 import 'package:knowledge_note/core/models/note.dart';
 import 'package:knowledge_note/routers.dart';
+import 'package:knowledge_note/ui/components/t_list_tile.dart';
+import 'package:knowledge_note/ui/components/t_text.dart';
 import 'package:knowledge_note/ui/index.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -53,15 +55,33 @@ class _NoteItemMenuSheetState extends State<NoteItemMenuSheet> {
     // if (!mounted) return;
   }
 
+  void _delete() async {
+    context.pop();
+    final conf = await showConfirmDialog(
+      context,
+      'Want To Delete?',
+      confirmForegroundColor: context.colorScheme.onError,
+      confirmColor: context.colorScheme.error,
+      confirmText: 'Delete Forever!',
+    );
+    if (!conf) return;
+    con.delete(widget.note);
+  }
+
   @override
   Widget build(BuildContext context) {
     return ScrollableColumn(
       children: [
-        ListTile(
-          tileColor: context.colorScheme.surfaceContainer,
-          shape: RoundedRectangleBorder(borderRadius: .circular(14)),
+        TListTile.colorSchemeStyle(
+          context,
           title: Text('Edit Note'),
           onTap: goEditPage,
+        ),
+
+        TListTile.colorSchemeErrorStyle(
+          context,
+          title: TText.heading('Delete'),
+          onTap: _delete,
         ),
 
         SizedBox(height: 30),

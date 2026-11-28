@@ -16,24 +16,24 @@ class NoteControllerLoaded extends IControllerEvent {}
 class NoteController extends IController {
   @override
   Future<void> init() async {
-    _store.registerAdapter(NoteAdapter());
-    _store.registerAdapter(NoteImgAdapter());
+    store.registerAdapter(NoteAdapter());
+    store.registerAdapter(NoteImgAdapter());
 
-    // _store.imageBox.events.all.listen((e) {
+    // store.imageBox.events.all.listen((e) {
     //   print('img: $e');
     // });
   }
 
-  final _store = DualStore();
-  DuBox<Note> get _box => _store.getBox<Note>();
-  DuBox<NoteImg> get noteImgBox => _store.getBox<NoteImg>();
+  final store = DualStore();
+  DuBox<Note> get _box => store.getBox<Note>();
+  DuBox<NoteImg> get noteImgBox => store.getBox<NoteImg>();
   List<Note> list = [];
 
   Future<Result<bool, String>> fetchList() async {
     try {
       final path = PlatformUtil.instance.getDBFolder(name: appNoteDBName);
 
-      final res = await _store.open(path);
+      final res = await store.open(path);
       if (res.isErr) {
         return Err(res.unwrapError());
       }
@@ -92,14 +92,14 @@ class NoteController extends IController {
 
   // image
   Future<void> addNoteImage(Note note, Uint8List bytes) async {
-    await _store.imageBox.add(
+    await store.imageBox.add(
       .bytes(bytes, name: note.id, ext: 'png', parentId: note.generatedId),
     );
     addEvent(NoteControllerLoaded());
   }
 
   Future<void> deleteNoteImage(Note note) async {
-    final res = await _store.imageBox.findOne(
+    final res = await store.imageBox.findOne(
       (e) => e.parentId == note.generatedId,
     );
     if (res == null) return;
@@ -108,11 +108,11 @@ class NoteController extends IController {
   }
 
   Future<void> updateNoteImage(Note note, Uint8List bytes) async {
-    final res = await _store.imageBox.findOne(
+    final res = await store.imageBox.findOne(
       (e) => e.parentId == note.generatedId,
     );
     if (res == null) return;
-    await _store.imageBox.updateById(
+    await store.imageBox.updateById(
       res.generatedId,
       file: .bytes(
         bytes,
@@ -125,7 +125,7 @@ class NoteController extends IController {
   }
 
   Future<Uint8List?> getNoteImage(Note note) async {
-    final res = await _store.imageBox.findOne(
+    final res = await store.imageBox.findOne(
       (e) => e.parentId == note.generatedId,
     );
     if (res == null) return null;

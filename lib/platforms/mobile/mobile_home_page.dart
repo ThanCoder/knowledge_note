@@ -3,6 +3,7 @@ import 'package:knowledge_note/core/controllers/i_controller.dart';
 import 'package:knowledge_note/core/controllers/note_controller.dart';
 import 'package:knowledge_note/core/utils/platform_util.dart';
 import 'package:knowledge_note/platforms/components/note_list.dart';
+import 'package:knowledge_note/platforms/components/sheets/note_home_menu_sheet.dart';
 import 'package:knowledge_note/routers.dart';
 import 'package:knowledge_note/ui/index.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,6 +51,10 @@ class _MobileHomePageState extends State<MobileHomePage> {
     }
   }
 
+  void _showMenu() async {
+    await NoteHomeMenuSheet.show(context, .new(controller: con));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -58,6 +63,11 @@ class _MobileHomePageState extends State<MobileHomePage> {
         actions: [
           if (TPlatform.isDesktop)
             IconButton(onPressed: init, icon: Icon(Icons.refresh_outlined)),
+
+          IconButton(
+            onPressed: _showMenu,
+            icon: Icon(Icons.more_vert_outlined),
+          ),
         ],
       ),
       floatingActionButton: FloatingActionButton(

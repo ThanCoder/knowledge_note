@@ -56,6 +56,13 @@ class _NoteFormPageState extends State<NoteFormPage> {
   final contentCon = TextEditingController();
   NoteFormPageRespImageType respImageType = .none;
   Uint8List? imageBytes;
+  bool _changed = false;
+  void _setChanged() {
+    if (_changed) return;
+    setState(() {
+      _changed = true;
+    });
+  }
 
   void init() async {
     engCon.text = _note.englishName;
@@ -83,29 +90,40 @@ class _NoteFormPageState extends State<NoteFormPage> {
     context.pop(resp);
   }
 
+  void _goBack() async {
+    if (!_changed) {
+      context.pop();
+      return;
+    }
+    final wantToSave = await showConfirmDialog(
+      context,
+      'Want to Save?',
+      closeText: 'No',
+      confirmText: 'Save',
+    );
+    if (!mounted) return;
+    if (wantToSave) {
+      _save();
+    } else {
+      context.pop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
-        final wantToSave = await showConfirmDialog(
-          context,
-          'Want to Save?',
-          closeText: 'No',
-          confirmText: 'Save',
-        );
-        if (!context.mounted) return;
-        if (wantToSave) {
-          _save();
-        } else {
-          context.pop();
-        }
+        _goBack();
       },
       child: Scaffold(
         appBar: AppBar(
           title: Text('Note Form'),
-          actions: [FilledButton(onPressed: _save, child: Text("Save"))],
+          actions: [
+            FilledButton(onPressed: _save, child: Text("Save")),
+            SizedBox(width: 10),
+          ],
         ),
         body: _form(),
       ),
@@ -124,21 +142,28 @@ class _NoteFormPageState extends State<NoteFormPage> {
               if (widget.respImageType == .valueExists) {
                 respImageType = .deleted;
                 imageBytes = null;
+                _setChanged();
               }
             },
             onUpdated: (bytes) {
               respImageType = .updated;
               imageBytes = bytes;
+              _setChanged();
             },
             onAdded: (Uint8List bytes) {
               respImageType = .added;
               imageBytes = bytes;
+              _setChanged();
             },
           ),
           SizedBox(height: 10),
           FormInputText(
             controller: engCon,
-            inputTextProps: .new(maxLines: 1, label: Text('English Name')),
+            inputTextProps: .new(
+              maxLines: 1,
+              label: Text('English Name'),
+              onChanged: (val) => _setChanged(),
+            ),
             validator: (val) {
               if (val!.isEmpty) {
                 return 'Required!...';
@@ -148,7 +173,11 @@ class _NoteFormPageState extends State<NoteFormPage> {
           ),
           FormInputText(
             controller: myCon,
-            inputTextProps: .new(maxLines: 1, label: Text('Myanmar Name')),
+            inputTextProps: .new(
+              maxLines: 1,
+              label: Text('Myanmar Name'),
+              onChanged: (val) => _setChanged(),
+            ),
             validator: (val) {
               if (val!.isEmpty) {
                 return 'Required!...';
@@ -158,7 +187,11 @@ class _NoteFormPageState extends State<NoteFormPage> {
           ),
           FormInputText(
             controller: descCon,
-            inputTextProps: .new(maxLines: 1, label: Text('Description')),
+            inputTextProps: .new(
+              maxLines: 1,
+              label: Text('Description'),
+              onChanged: (val) => _setChanged(),
+            ),
             validator: (val) {
               if (val!.isEmpty) {
                 return 'Required!...';
@@ -174,6 +207,7 @@ class _NoteFormPageState extends State<NoteFormPage> {
             onChanged: (value) {
               _note = _note.copyWith(isFavorite: value);
               setState(() {});
+              (val) => _setChanged();
             },
           ),
           _contentForm(),
@@ -196,7 +230,11 @@ class _NoteFormPageState extends State<NoteFormPage> {
         ),
         FormInputText(
           controller: contentCon,
-          inputTextProps: .new(maxLines: null, label: Text('Content Markdown')),
+          inputTextProps: .new(
+            maxLines: null,
+            label: Text('Content Markdown'),
+            onChanged: (val) => _setChanged(),
+          ),
         ),
       ],
     );
