@@ -28,8 +28,7 @@ class PlatformUtil {
       return dir.path;
     }
     if (Platform.isAndroid) {
-      final root = ThanPkgAndroid.getInstance.pathHandler
-          .getDeviceStoragePath();
+      final root = ThanPkgAndroid.instance.pathHandler.getDeviceStoragePath();
       final dir = Directory(root.join('Download').join(_appUtil.appName));
       if (!dir.existsSync()) {
         dir.createSync(recursive: true);
@@ -44,14 +43,14 @@ class PlatformUtil {
 
   Future<bool> storagePermissionGranted() async {
     if (Platform.isAndroid) {
-      final pkg = ThanPkgAndroid.getInstance.storagePermissionHandler;
+      final pkg = ThanPkgAndroid.instance.storagePermissionHandler;
       return await pkg.isStoragePermissionGranted();
     }
     return true;
   }
 
   Future<bool> reqStoragePermission() {
-    final pkg = ThanPkgAndroid.getInstance.storagePermissionHandler;
+    final pkg = ThanPkgAndroid.instance.storagePermissionHandler;
     return pkg.requestStoragePermission();
   }
 }

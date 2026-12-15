@@ -16,7 +16,7 @@ void main() async {
 
   if (Platform.isLinux) {
     final cf = AppUtil.instance.config;
-    ThanPkgLinux.getInstance.window.setWindowSize(
+    ThanPkgLinux.instance.window.setWindowSize(
       width: cf.getDouble(appWindowWidthKey, 600).toInt(),
       height: cf.getDouble(appWindowHeightKey, 400).toInt(),
     );

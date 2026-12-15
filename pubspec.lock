@@ -133,10 +133,10 @@ packages:
     dependency: "direct main"
     description:
       name: dual_store
-      sha256: "293ad705643da70480c51ab9428dc93d401b9847936e3aa623a8c84d4543505c"
+      sha256: "219d75ad37dc80fb8373b14a8ea782fab5b14f218bcfb1fb6089ff54f02a19c4"
       url: "https://pub.dev"
     source: hosted
-    version: "0.10.0"
+    version: "0.11.0"
   fake_async:
     dependency: transitive
     description:
@@ -670,18 +670,18 @@ packages:
     dependency: "direct main"
     description:
       name: than_pkg_android
-      sha256: "8299db94c8fbc086edf0c0b897debc12d36a0263dff0c453b1f91c64fd29cffe"
+      sha256: f8ca3045074357faa7e1a078cc0321ab016d00a76f8a12147c8c4a1ec9301d86
       url: "https://pub.dev"
     source: hosted
-    version: "0.9.0"
+    version: "0.10.0"
   than_pkg_linux:
     dependency: "direct main"
     description:
       name: than_pkg_linux
-      sha256: "2632587ba1db2257c4aa15bbd723f7929c028d5dff6fb04c5e78bd4c75ab5ca8"
+      sha256: "48d78e3f2682d3eb0b540570ebe537afcc4e50701022726751fb42d4c8d35c61"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.0"
+    version: "0.4.0"
   typed_data:
     dependency: transitive
     description:

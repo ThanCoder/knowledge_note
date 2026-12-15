@@ -1,5 +1,4 @@
-import 'dart:typed_data';
-
+import 'package:flutter/services.dart';
 import 'package:knowledge_note/platforms/pages/note_forms/note_image_chooser.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -227,6 +226,21 @@ class _NoteFormPageState extends State<NoteFormPage> {
           children: NoteContentType.values
               .map((e) => _contentTypeItem(e))
               .toList(),
+        ),
+        Wrap(
+          spacing: 3,
+          runSpacing: 3,
+          children: [
+            IconButton(
+              onPressed: () async {
+                if (!await Clipboard.hasStrings()) return;
+
+                final txt = await Clipboard.getData(Clipboard.kTextPlain);
+                contentCon.text = txt!.text ?? '';
+              },
+              icon: Icon(Icons.paste_outlined),
+            ),
+          ],
         ),
         FormInputText(
           controller: contentCon,

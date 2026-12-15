@@ -38,4 +38,6 @@ extension BuildContextX on BuildContext {
   ColorScheme get colorScheme => Theme.of(this).colorScheme;
 
   TextTheme get textTheme => TextTheme.of(this);
+
+  ThemeData get themeData => Theme.of(this);
 }

@@ -78,7 +78,10 @@ class _MobileHomePageState extends State<MobileHomePage> {
         onRefresh: init,
         child: CustomScrollView(
           physics: AlwaysScrollableScrollPhysics(),
-          slivers: [NoteList()],
+          slivers: [
+            NoteList(),
+            SliverToBoxAdapter(child: SizedBox(height: 80)),
+          ],
         ),
       ),
     );

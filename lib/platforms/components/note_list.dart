@@ -1,4 +1,3 @@
-
 import 'package:dart_core_extensions/dart_core_extensions.dart';
 import 'package:knowledge_note/core/controllers/i_controller.dart';
 import 'package:knowledge_note/core/controllers/note_controller.dart';
@@ -61,65 +60,68 @@ class _NoteListState extends State<NoteList> {
     return SliverList.separated(
       separatorBuilder: (context, index) => SizedBox(height: 10),
       itemCount: con.list.length,
-      itemBuilder: (context, index) {
-        final note = con.list[index];
-        return GestureDetector(
-          onTap: () => goNoteDetail(note),
-          onSecondaryTap: () => showItemMenu(note),
-          onLongPress: () => showItemMenu(note),
-          child: MouseRegion(
-            cursor: SystemMouseCursors.click,
-            child: Container(
-              padding: .symmetric(vertical: 5, horizontal: 10),
-              decoration: BoxDecoration(
-                color: col.surfaceContainer,
-                borderRadius: .circular(14),
-              ),
-              child: Column(
-                crossAxisAlignment: .start,
-                spacing: 6,
-                children: [
-                  Row(
-                    spacing: 10,
-                    children: [
-                      SizedBox(
-                        width: 70,
-                        height: 70,
-                        child: NoteImage(note: note),
-                      ),
-                      Expanded(
-                        child: Column(
-                          spacing: 10,
-                          crossAxisAlignment: .start,
-                          children: [
-                            Text(
-                              note.englishName,
-                              style: TextStyle(fontSize: 16, fontWeight: .w600),
-                            ),
-                            Text(
-                              note.myanmarName,
-                              style: TextStyle(fontSize: 16, fontWeight: .w600),
-                            ),
-                          ],
-                        ),
-                      ),
+      itemBuilder: (context, index) => _listItem(con.list[index]),
+    );
+  }
 
-                      Icon(Icons.arrow_forward_ios_rounded),
-                    ],
-                  ),
-                  if (note.description.isNotEmpty)
-                    Text(
-                      note.description,
-                      style: TextStyle(fontSize: 11, fontWeight: .w200),
-                      maxLines: 3,
+  Widget _listItem(Note note) {
+    return GestureDetector(
+      onTap: () => goNoteDetail(note),
+      onSecondaryTap: () => showItemMenu(note),
+      onLongPress: () => showItemMenu(note),
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: Container(
+          padding: .symmetric(vertical: 5, horizontal: 10),
+          decoration: BoxDecoration(
+            color: col.surfaceContainer,
+            borderRadius: .circular(14),
+          ),
+          child: Column(
+            crossAxisAlignment: .start,
+            spacing: 6,
+            children: [
+              Row(
+                spacing: 10,
+                children: [
+                  SizedBox(width: 70, height: 70, child: NoteImage(note: note)),
+                  Expanded(
+                    child: Column(
+                      spacing: 10,
+                      crossAxisAlignment: .start,
+                      children: [
+                        Text(
+                          note.englishName,
+                          style: TextStyle(fontSize: 16, fontWeight: .w600),
+                        ),
+                        Text(
+                          note.myanmarName,
+                          style: TextStyle(fontSize: 16, fontWeight: .w600),
+                        ),
+                      ],
                     ),
+                  ),
+
+                  Icon(Icons.arrow_forward_ios_rounded),
+                ],
+              ),
+              if (note.description.isNotEmpty)
+                Text(
+                  note.description,
+                  style: TextStyle(fontSize: 11, fontWeight: .w200),
+                  maxLines: 3,
+                ),
+              Row(
+                spacing: 5,
+                children: [
+                  if (note.isFavorite) Icon(Icons.favorite_outlined),
                   Text(note.updatedAt.formatDate()),
                 ],
               ),
-            ),
+            ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }
